@@ -200,11 +200,8 @@ function createVtuClient(examPath) {
     },
     withCredentials: true,
     maxRedirects   : 5,
-    timeout        : 15000,
-    ...(process.env.VTU_ALLOW_INSECURE_TLS === 'true'
-      ? { httpsAgent: new https.Agent({ rejectUnauthorized: false }) }
-      : {})
-  });
+    timeout        : 15000
+});
 
   client.interceptors.response.use(res => {
     const raw = res.headers['set-cookie'];
