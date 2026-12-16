@@ -42,6 +42,19 @@ Open http://localhost:4000.
 - HTTPS certificate verification uses Axios/Node defaults; validation is not disabled.
 - Keep the server local. Do not expose it publicly without authentication and additional security controls.
 
+## VTU certificate compatibility (temporary workaround)
+
+HTTPS certificate verification is enabled by default. If the VTU results host presents an incomplete certificate chain on your machine, you can explicitly enable a compatibility mode for this app's VTU Axios client only:
+
+**Windows PowerShell**
+
+```powershell
+$env:VTU_ALLOW_INSECURE_TLS="true"
+npm start
+```
+
+Close that terminal or run `Remove-Item Env:VTU_ALLOW_INSECURE_TLS` to return to the secure default. Do not set this flag permanently or use it on untrusted networks: it disables certificate verification for requests made by this app to the VTU host, making those connections vulnerable to interception. Prefer fixing the machine's trusted CA store or the server's certificate chain when possible. This setting does not change Node.js global TLS behavior.
+
 ## CAPTCHA and responsible use
 CAPTCHA remains human-assisted. Automated solving is not enabled; only consider a third-party service if VTU's terms and applicable rules expressly permit it. Do not defeat access controls, overload the portal or use results without authorization.
 
