@@ -1,0 +1,42 @@
+{
+  "name": "vtu-result-automation",
+  "version": "1.0.0",
+  "description": "VTU result collection with human-assisted CAPTCHA and automatic subject detection for consolidated Excel exports.",
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "pkg . --targets node20-win-x64 --output dist/vtu-result.exe && node set-icon.js",
+    "test": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "vtu",
+    "result",
+    "automation"
+  ],
+  "license": "MIT",
+  "pkg": {
+    "assets": [
+      "public/**/*"
+    ],
+    "targets": [
+      "node20-win-x64"
+    ],
+    "outputPath": "dist"
+  },
+  "dependencies": {
+    "axios": "^1.16.1",
+    "cheerio": "^1.2.0",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "multer": "^2.1.1"
+  },
+  "devDependencies": {
+    "@angablue/exe": "^3.2.5",
+    "@yao-pkg/pkg": "^6.19.0",
+    "rcedit": "^5.0.2"
+  }
+}
