@@ -489,10 +489,7 @@ app.post('/api/upload/csv', upload.single('file'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
   const text = req.file.buffer.toString('utf8').replace(/^\uFEFF/, '');
   // Accept comma, newline, semicolon delimiters; each token must look like a USN
-  const usns = text
-    .split(/[\r\n,;]+/)
-    .map(s => s.trim().toUpperCase())
-    .filter(s => /^[A-Z0-9]{7,15}$/.test(s));
+  const usns = [...new Set(text.split(/[\\r\\n,;]+/).map(s => s.trim().toUpperCase()).filter(s => /^[A-Z0-9]{7,15}$/.test(s)))];
   if (!usns.length) return res.status(400).json({ error: 'No valid USNs found in CSV' });
   log('info', `CSV parsed: ${usns.length} USNs`);
   res.json({ usns });
