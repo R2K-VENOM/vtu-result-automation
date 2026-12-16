@@ -977,6 +977,7 @@ function parseUSNText(text) {
 }
 
 function updateUSNPreview(usns) {
+  usns = [...new Set(usns.map(u => String(u).trim().toUpperCase()).filter(u => /^[A-Z0-9]{7,15}$/.test(u)))];
   state.usns = usns;
   const area  = $('usn-preview-area');
   const chips = $('usn-chips');
