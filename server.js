@@ -14,6 +14,7 @@
 const express   = require('express');
 const multer    = require('multer');
 const axios     = require('axios');
+const https     = require('https');
 const cheerio   = require('cheerio');
 const ExcelJS   = require('exceljs');
 const fs        = require('fs');
@@ -198,7 +199,10 @@ function createVtuClient(examPath) {
     },
     withCredentials: true,
     maxRedirects   : 5,
-    timeout        : 15000
+    timeout        : 15000,
+    ...(process.env.VTU_ALLOW_INSECURE_TLS === 'true'
+      ? { httpsAgent: new https.Agent({ rejectUnauthorized: false }) }
+      : {})
   });
 
   client.interceptors.response.use(res => {
